@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#162b25"><meta name="description" content="Threadleaf is a browser-local notebook with linked topics and source-backed search."><title>Threadleaf · Knowledge desk</title>
+<style>
+:root{color-scheme:light;--green:#163a30;--pine:#1b4639;--sage:#dfece2;--paper:#f3f6f0;--ink:#162b25;--quiet:#4a6158;--border:#cfddd4;--gold:#fbecbf;background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ae7830;outline-offset:2px}
+header{background:var(--green);color:#fff}.top{max-width:1160px;margin:auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:1.2rem;font-weight:780;letter-spacing:.02em;display:flex;align-items:center;gap:11px}.icon{display:grid;place-items:center;border-radius:9px;width:35px;height:35px;background:#d7eddb;color:var(--green)}.icon svg{width:23px;height:23px}.pvt{font-size:.84rem;border:1px solid #7c9e8c;padding:5px 10px;border-radius:100px;color:#ecf8ed;white-space:nowrap}
+main{max-width:1160px;margin:auto;padding:38px 24px 58px}.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:22px;padding-bottom:25px}.eyebrow{margin:0;color:var(--quiet);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;font-weight:750}h1{font:500 clamp(2.3rem,5.7vw,4.5rem)/1.02 Georgia,serif;margin:8px 0 12px;letter-spacing:-.04em}p{line-height:1.55}h2{font-size:1.28rem;margin:0 0 9px}h3{margin:0;font-size:1.06rem}.sub{color:var(--quiet);margin:0;max-width:660px}.stats{display:flex;gap:8px}.metric{min-width:95px;padding:11px 14px;background:white;border:1px solid var(--border);border-radius:12px;font-size:.76rem;color:var(--quiet);white-space:nowrap}.metric b{display:block;font-size:1.43rem;color:var(--ink)}
+nav{display:flex;flex-wrap:wrap;gap:7px;padding:11px 0 17px;border-top:1px solid var(--border)}button{border-radius:9px;padding:9px 14px;color:var(--green);background:white;border:1px solid var(--border);font-weight:680;line-height:1.25}.primary,nav button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}button:hover:not(.primary):not([aria-pressed=true]){background:var(--sage)}.quiet{background:transparent}.tools{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 0}.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(255px,.85fr);gap:17px;align-items:start}.panel{background:white;border:1px solid var(--border);border-radius:14px;padding:21px;min-width:0}.panel + .panel{margin-top:13px}.layout>.panel + .panel{margin-top:0}.label{display:block;font-weight:700;margin:13px 0 6px}input:not([type=file]),textarea{width:100%;border:1px solid #a9beb1;border-radius:9px;background:#f8fbf8;color:var(--ink);padding:11px 12px}textarea{min-height:132px;resize:vertical}.search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:16px 0 0}.hint,.muted{font-size:.9rem;color:var(--quiet);margin:9px 0 0}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0}.chips button,.chip{font-size:.83rem;background:#ebf3eb;padding:5px 9px;border:1px solid var(--border);border-radius:6px;color:var(--green);font-weight:650}.stack{display:grid;gap:11px;margin-top:15px}.result,.issue,.item{background:#f7faf7;border:1px solid var(--border);border-radius:10px;padding:13px;overflow-wrap:anywhere}.result blockquote{border-left:3px solid #7ca894;padding-left:12px;margin:9px 0 12px;line-height:1.5;white-space:pre-wrap}.citation{font-size:.84rem;padding:6px 9px}.note-list{display:grid;gap:7px;margin-top:12px}.note-link{text-align:left;width:100%;overflow-wrap:anywhere}.note-link small{color:var(--quiet);display:block;margin-top:3px}.line-list{margin:12px 0 0;padding-left:33px}.line-list li{white-space:pre-wrap;overflow-wrap:anywhere;padding:3px 5px}.line-list li.active{background:var(--gold)}.notice{color:var(--green);border-radius:9px;background:#e5f0e5;padding:9px 12px;margin:0 0 13px}.notice:empty{display:none}.notice[data-error=true]{background:#fde8df;color:#762a16}.empty{margin-top:16px;border:1px dashed #adc3b4;border-radius:9px;padding:15px;color:var(--quiet)}.warn{background:var(--gold);color:#533e15}.panel h2:focus{outline:none}footer{color:var(--quiet);border-top:1px solid var(--border);padding-top:15px;margin-top:28px;font-size:.86rem}
+@media(max-width:740px){.layout,.hero{grid-template-columns:1fr}.hero{gap:14px}.top{padding:13px 16px}.stats{flex-wrap:wrap}.metric{min-width:82px}.panel{padding:16px}main{padding:26px 14px 40px}.search{grid-template-columns:1fr}.search button{justify-self:start}.pvt{font-size:.75rem}}
+</style></head><body><header><div class="top"><div class="brand"><span class="icon" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 23c7-10 13-13 17-16M7 18C4 9 11 4 24 5c-1 13-6 19-15 16"/></svg></span>Threadleaf</div><span class="pvt">Browser-local notebook</span></div></header>
+<main><div class="hero"><div><p class="eyebrow">Personal knowledge desk</p><h1>Find what you wrote.</h1><p class="sub">Collect scattered notes, link them into topics, and trace each search result back to the exact line.</p></div><div id="stats" class="stats" aria-label="Notebook counts"></div></div>
+<nav id="nav" aria-label="Notebook views"></nav><div id="notice" class="notice" role="status" aria-live="polite"></div><div id="view"></div>
+<footer>Threadleaf · Text and Markdown only. No account sync, AI calls, or automatic imports. Export a backup before clearing browser data.</footer></main>
+<script>(function(root){
+"use strict";
+const MAX=120, CHARS=24000;
+const STOP=new Set("a an am and are as at be by can did do does for from had has have how i in into is it its me my of on or our so that the their this to was we were what when where which who will with would you your all tell about find show".split(" "));
+const ALIAS={decide:"decision",decided:"decision",decisions:"decision",chose:"decision",chosen:"decision",costs:"cost",prices:"cost",price:"cost",priced:"cost",budget:"cost",blocked:"blocker",blockers:"blocker",risks:"risk",tests:"test",tested:"test"};
+const clean=s=>String(s??"").replace(/\r\n?/g,"\n");
+const norm=s=>clean(s).normalize("NFKC").toLowerCase();
+const words=s=>Array.from(norm(s).matchAll(/[\p{L}\p{N}]+/gu),m=>m[0]).filter(x=>x.length>1&&!STOP.has(x)).map(x=>Object.prototype.hasOwnProperty.call(ALIAS,x)?ALIAS[x]:x);
+const tags=s=>Array.from(new Set((Array.isArray(s)?s:clean(s).split(",")).map(x=>norm(x).trim().replace(/\s+/g,"-")).filter(x=>/^[\p{L}\p{N}_-]{1,28}$/u.test(x)))).slice(0,8);
+const slug=s=>norm(s).replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"").slice(0,65)||"untitled";
+const fold=s=>norm(s).trim().replace(/\s+/g," ");
+function add(notes,input) {
+ if(notes.length>=MAX)throw Error("This notebook has reached 120 notes. Export a backup before removing anything.");
+ const title=clean(input.title).trim().slice(0,110), body=clean(input.body);
+ if(!title||!body.trim())throw Error("Add a title and some note text.");
+ if(body.length>CHARS)throw Error("This note exceeds the 24,000-character limit.");
+ const key=fold(body);
+ if(notes.some(n=>fold(n.body)===key))throw Error("A note with the same text already exists.");
+ let id=slug(title),i=2; while(notes.some(n=>n.id===id))id=slug(title)+"-"+i++;
+ return [...notes,{id,title,body,tags:tags(input.tags),kind:input.kind==="quick"?"quick":"source",date:/^\d{4}-\d{2}-\d{2}$/.test(input.date||"")?input.date:new Date().toISOString().slice(0,10)}];
+}
+function importBackup(raw){
+ if(!raw||raw.schema!==1||!Array.isArray(raw.notes)||raw.notes.length>MAX)throw Error("This is not a valid Threadleaf backup.");
+ const ids=new Set();
+ return raw.notes.reduce((acc,n)=>{
+  if(!n||typeof n.id!=="string"||n.id.length>75||!/^[\p{L}\p{N}-]+$/u.test(n.id)||ids.has(n.id)||typeof n.title!=="string"||typeof n.body!=="string")throw Error("This backup contains an invalid note.");
+  const next=add(acc,n); next[next.length-1].id=n.id;ids.add(n.id);return next;
+ },[]);
+}
+function refs(n){return Array.from(new Set(Array.from(n.body.matchAll(/\[\[([^\]\n]+)\]\]/g),m=>m[1].trim()).filter(Boolean)));}
+function resolve(notes,name){const key=fold(name), exact=notes.filter(n=>fold(n.title)===key);if(exact.length===1)return exact[0];if(exact.length>1)return null;return notes.find(n=>n.id===name)||null;}
+function topics(notes){
+ const groups=new Map();
+ notes.forEach(n=>n.tags.forEach(t=>{if(!groups.has(t))groups.set(t,[]);groups.get(t).push(n);}));
+ return [...groups].map(([tag,items])=>({tag,items})).sort((a,b)=>b.items.length-a.items.length||a.tag.localeCompare(b.tag));
+}
+function health(notes){
+ const connected=new Set(), issues=[];
+ for(const n of notes){
+  if(!n.tags.length)issues.push({id:n.id,kind:"Missing tags",detail:"Add tags to surface this note in the topic wiki."});
+  for(const ref of refs(n)){const target=resolve(notes,ref);if(!target)issues.push({id:n.id,kind:"Unresolved link",detail:ref});else if(target.id!==n.id){connected.add(n.id);connected.add(target.id);}}
+ }
+ for(const n of notes){if(!connected.has(n.id)&&!n.tags.some(t=>notes.some(m=>m.id!==n.id&&m.tags.includes(t))))issues.push({id:n.id,kind:"Isolated note",detail:"No shared topic or resolved link to another note."});}
+ return issues;
+}
+function search(notes,query){
+ const qs=[...new Set(words(query))].slice(0,18);
+ if(!qs.length||!notes.length)return [];
+ const docs=notes.map(n=>({n,meta:new Set(words(n.title+" "+n.tags.join(" "))),all:new Set(words(n.title+" "+n.tags.join(" ")+" "+n.body))}));
+ let weights=new Map(qs.map(w=>[w,1+Math.log((docs.length+1)/(1+docs.filter(d=>d.all.has(w)).length))]));
+ let candidates=[];
+ for(const d of docs){
+  const lines=d.n.body.split("\n");
+  lines.forEach((content,i)=>{
+   if(!content.trim()||/^\s*#{1,6}\s/.test(content))return;
+   const line=new Set(words(content)), near=new Set(words([lines[i-1],content,lines[i+1]].filter(Boolean).join(" ")));
+   const direct=qs.filter(w=>line.has(w)), around=qs.filter(w=>near.has(w)), meta=qs.filter(w=>d.meta.has(w));
+   if(!direct.length)return;
+   const full=new Set([...direct,...around,...meta]);
+   if(qs.length>=3&&full.size<2)return;
+   const score=direct.reduce((s,w)=>s+2*weights.get(w),0)+around.length*.55+meta.length*.75+(full.size/qs.length)*2;
+   candidates.push({id:d.n.id,title:d.n.title,line:i+1,quote:content.trim(),matched:direct,score});
+  });
+ }
+ candidates.sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title)||a.line-b.line);
+ const selected=[];let count=new Map();
+ for(const c of candidates){if((count.get(c.id)||0)>=2)continue;selected.push(c);count.set(c.id,(count.get(c.id)||0)+1);if(selected.length===5)break;}
+ return selected;
+}
+function wiki(notes){
+ let out="# Threadleaf topic wiki\n\nGenerated from "+notes.length+" notes. Original note files are not changed.\n";
+ for(const g of topics(notes)){out+="\n## "+g.tag+"\n\n";for(const n of g.items)out+="- "+n.title.replace(/\n/g," ")+" ("+n.id+", "+n.date+")\n";}
+ out+="\n## Sources\n";for(const n of notes)out+="\n### "+n.title.replace(/\n/g," ")+"\n\n"+n.body.split("\n").map(l=>"> "+l).join("\n")+"\n";
+ return out;
+}
+const demo=[
+{title:"Onboarding pilot decision",date:"2026-12-10",tags:"onboarding, product",body:"Decision: pilot a shorter sign-up flow with a 20-person test group before changing production.\nSuccess criteria: at least 70% of testers complete account setup without help.\nOpen risk: users may miss the verification email; test resending and expired links.\nRelated: [[Prototype test plan]]."},
+{title:"Prototype test plan",date:"2026-12-11",tags:"onboarding, research",body:"Recruit 20 testers: half on phones, half on laptops.\nOnboarding tests cover delayed verification emails and incomplete profiles.\nLog each failed step and the recovery action taken. Do not record real customer data.\nRelated: [[Onboarding pilot decision]]."},
+{title:"Analytics workshop budget",date:"2026-12-09",tags:"budget, operations",body:"Decision: cap the analytics workshop budget at INR 12,000.\nCost estimate: INR 7,500 for the room and INR 3,000 for snacks.\nAsk for written quotes before booking a venue."},
+{title:"Portfolio release checklist",date:"2026-12-12",tags:"product, portfolio",body:"Run the demo with fictional data. Check the mobile layout and the setup commands.\nBefore publishing, clear secrets and confirm exactly who can view the project.\nDraft reference: [[Demo image checklist]]."}
+];
+const api={MAX,CHARS,add,importBackup,refs,resolve,topics,health,search,wiki,demo};
+if(typeof module==="object"&&module.exports)module.exports=api;else root.Threadleaf=api;
+})(typeof globalThis==="object"?globalThis:this);
+</script><script>(()=>{
+"use strict";
+const T=Threadleaf,$=id=>document.getElementById(id),key="threadleaf.notebook.v1";
+let notes=[],tab="Explore",query="",ran=false,selected=null,highlight=0,mode="source",storageOk=true;
+const mk=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined&&text!==null)n.textContent=text;if(cls)n.className=cls;return n;};
+const btn=(text,action,cls)=>{const b=mk("button",text,cls);b.type="button";b.addEventListener("click",action);return b;};
+const box=(title,desc)=>{const p=mk("section",null,"panel");p.append(mk("h2",title));if(desc)p.append(mk("p",desc,"sub"));return p;};
+const group=(...items)=>{const el=mk("div",null,"tools");el.append(...items);return el;};
+const empty=s=>mk("p",s,"empty");
+const flash=(t,error=false)=>{$("notice").textContent=t;$("notice").dataset.error=String(error);};
+try{const s=localStorage.getItem(key);if(s)notes=T.importBackup(JSON.parse(s));else notes=T.demo.reduce((a,n)=>T.add(a,n),[]);}
+catch(e){storageOk=false;flash("Saved notes could not be loaded. Changes will stay in memory in this tab; you can still export them.",true);}
+function persist(v){if(!storageOk){notes=v;return " Changes are in memory only; export a backup.";}try{localStorage.setItem(key,JSON.stringify({schema:1,notes:v}));}catch(e){throw Error("Browser storage is full or unavailable. Existing saved notes were not replaced.");}notes=v;return "";}
+function go(next){tab=next;flash("");render();}
+function open(id,line=0){selected=id;highlight=line;go("Library");if(line){const el=$("note-line-"+line);if(el)el.scrollIntoView({block:"nearest"});}}
+function noteLink(n){const link=btn(n.title,()=>open(n.id),"note-link");link.append(mk("small",n.date+" · "+(n.kind==="quick"?"Quick log":(n.tags.join(", ")||"No tags"))));return link;}
+function copyFile(name,data,type){const u=URL.createObjectURL(new Blob([data],{type}));const a=mk("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);}
+function input(form,id,label,tag="input",placeholder=""){const l=mk("label",label,"label");l.htmlFor=id;const x=mk(tag);x.id=id;x.placeholder=placeholder;form.append(l,x);return x;}
+function render(){
+ const stats=$("stats");stats.replaceChildren();
+ for(const [s,n] of [["Notes",notes.length],["Topics",T.topics(notes).length],["Checks",T.health(notes).length]]){const m=mk("div",null,"metric");m.append(mk("b",n),document.createTextNode(s));stats.append(m);}
+ const nav=$("nav");nav.replaceChildren();
+ for(const name of ["Explore","Capture","Library","Topics","Health"]){const b=btn(name,()=>go(name));b.setAttribute("aria-pressed",String(tab===name));nav.append(b);}
+ const el=$("view");el.replaceChildren();if(tab==="Explore")explore(el);else if(tab==="Capture")capture(el);else if(tab==="Library")library(el);else if(tab==="Topics")topics(el);else health(el);
+}
+function explore(el){
+ const layout=mk("div",null,"layout"),p=box("Search your notes","Ask in your own words. Threadleaf returns matching passages and never invents an answer.");
+ const form=mk("form",null,"search"), i=mk("input");i.setAttribute("aria-label","Question about your notes");i.id="query";i.placeholder="What did we decide about onboarding?";i.maxLength=240;i.value=query;
+ const submit=mk("button","Find evidence","primary");submit.type="submit";form.append(i,submit);form.addEventListener("submit",e=>{e.preventDefault();query=i.value.trim();ran=true;render();$("query").focus();});p.append(form);
+ p.append(group(...["What did we decide about onboarding?","What is the workshop budget?","What verification email risks should we test?"].map(q=>btn(q,()=>{query=q;ran=true;render();$("query").focus();},"quiet"))));
+ if(ran){
+  const results=T.search(notes,query);
+  if(!results.length)p.append(empty(query?"No matching evidence. Try a specific project name or phrase, or add a relevant source.":"Enter a question to search your notes."));
+  else{const stack=mk("div",null,"stack");stack.append(mk("h3","Matching evidence · "+results.length));for(const r of results){const row=mk("article",null,"result");row.append(mk("h3",r.title),mk("blockquote",r.quote),btn("Open source · line "+r.line,()=>open(r.id,r.line),"citation"));stack.append(row);}p.append(stack);}
+ }else p.append(empty("Try one of the sample questions. The starter notebook contains fictional notes."));
+ const side=mk("aside"), about=box("Start here","Capture an idea or import Markdown. Add tags to build topic pages, and use [[Note title]] to connect notes.");
+ about.append(group(btn("Capture a note",()=>go("Capture"),"primary"),btn("Open topic wiki",()=>go("Topics"))));
+ const data=box("Backups & export","Notes are stored in this browser, not sent to a server. Export them to move to another device.");data.append(group(btn("Download JSON backup",()=>copyFile("threadleaf-backup.json",JSON.stringify({schema:1,notes},null,2),"application/json")),btn("Export Markdown wiki",()=>copyFile("threadleaf-wiki.md",T.wiki(notes),"text/markdown"))));
+ const file=input(data,"restore","Restore a JSON backup");file.type="file";file.accept=".json,application/json";file.addEventListener("change",async()=>{try{const f=file.files?.[0];if(!f)return;if(f.size>7_000_000)throw Error("Backup is too large.");const imported=T.importBackup(JSON.parse(await f.text()));if(!window.confirm("Replace the current notebook with this backup ("+imported.length+" notes)?"))return;const msg=persist(imported);selected=null;render();flash("Backup restored."+msg);}catch(e){flash(e.message,true);}finally{file.value="";}});
+ data.append(group(btn("Start with an empty notebook",()=>{if(!window.confirm("Remove all notes from this browser? Export a backup first if you want to keep them."))return;try{const msg=persist([]);selected=null;query="";ran=false;render();flash("Notebook cleared."+msg);}catch(e){flash(e.message,true);}},"quiet")));
+ side.append(about,data);layout.append(p,side);el.append(layout);
+}
+function capture(el){
+ const layout=mk("div",null,"layout"),p=box("Capture a note","Keep the original text intact. Topic pages and search results are generated from it.");
+ const modes=group(...[["Source note","source"],["Quick log","quick"]].map(([label,k])=>{const b=btn(label,()=>{const fields=[$("title").value,$("body").value,$("tags").value];mode=k;render();["title","body","tags"].forEach((id,i)=>{$(id).value=fields[i];});$("title").focus();},mode===k?"primary":"");b.setAttribute("aria-pressed",String(mode===k));return b;}));
+ const f=mk("form"),title=input(f,"title","Title","input","e.g. Prototype planning"),body=input(f,"body","Note text","textarea","Paste a note or record a decision"),tag=input(f,"tags","Tags (comma separated)","input","onboarding, product");
+ title.required=true;title.maxLength=110;body.required=true;body.maxLength=T.CHARS;
+ const save=mk("button",mode==="quick"?"Save quick log":"Save source note","primary");save.type="submit";f.append(group(save));
+ f.addEventListener("submit",e=>{e.preventDefault();try{const next=T.add(notes,{title:title.value,body:body.value,tags:tag.value,kind:mode});const msg=persist(next);open(next.at(-1).id);flash("Note saved."+msg);}catch(err){flash(err.message,true);}});
+ p.append(modes,f);
+ const imp=box("Import text files","Choose .md or .txt files. They become source notes; the original files are not modified.");
+ const x=input(imp,"import","Choose files");x.type="file";x.accept=".md,.txt,text/plain,text/markdown";x.multiple=true;
+ const importTag=input(imp,"importtag","Tags for imported notes","input","Optional");
+ x.addEventListener("change",async()=>{
+  x.disabled=true;
+  try{let next=notes,errors=[],done=0;for(const f of Array.from(x.files||[]).slice(0,20)){try{if(!/\.(md|txt)$/i.test(f.name)||f.size>100_000)throw Error("unsupported or oversized file");next=T.add(next,{title:f.name.replace(/\.(md|txt)$/i,""),body:await f.text(),tags:importTag.value});done++;}catch(e){errors.push(f.name+": "+e.message);}}
+  const msg=done?persist(next):"";render();flash("Imported "+done+" file(s)."+msg+(errors.length?" Skipped: "+errors.join(" · "):""),!!errors.length);}catch(e){flash(e.message,true);}finally{x.disabled=false;x.value="";}
+ });
+ layout.append(p,imp);el.append(layout);
+}
+function library(el){
+ const layout=mk("div",null,"layout"),p=box("Source library","Search results cite these saved originals line by line.");
+ const n=notes.find(x=>x.id===selected)||notes[0];
+ if(!n)p.append(empty("There are no notes yet."));else{
+  p.append(mk("h3",n.title),mk("p",n.date+" · "+(n.kind==="quick"?"Quick log":"Source note"),"muted"));
+  const chips=mk("div",null,"chips");for(const t of n.tags)chips.append(mk("span",t,"chip"));p.append(chips);
+  const lines=mk("ol",null,"line-list");n.body.split("\n").forEach((s,i)=>{const line=mk("li",s,i+1===highlight?"active":"");line.id="note-line-"+(i+1);lines.append(line);});p.append(lines);
+  const links=T.refs(n);if(links.length){p.append(mk("p","Links","label"));p.append(group(...links.map(r=>{const a=T.resolve(notes,r);return a?btn(a.title,()=>open(a.id)):mk("span","Unresolved: "+r,"chip warn");})));}
+  const tf=mk("form"), tag=input(tf,"edit-tags","Set tags (original text stays unchanged)");tag.value=n.tags.join(", ");const save=mk("button","Save tags");save.type="submit";tf.append(group(save));p.append(tf);
+  tf.addEventListener("submit",e=>{e.preventDefault();try{const clean=T.add([],{title:n.title,body:n.body,tags:tag.value})[0].tags;const msg=persist(notes.map(x=>x.id===n.id?{...x,tags:clean}:x));render();flash("Tags updated."+msg);}catch(err){flash(err.message,true);}});
+  p.append(group(btn("Remove this note",()=>{if(!window.confirm("Remove \""+n.title+"\" from this notebook?"))return;try{const msg=persist(notes.filter(x=>x.id!==n.id));selected=null;highlight=0;render();flash("Note removed."+msg);}catch(e){flash(e.message,true);}},"quiet")));
+ }
+ const side=box("All notes",notes.length+" saved");const list=mk("div",null,"note-list");list.append(...notes.map(noteLink));side.append(list,group(btn("Add a note",()=>go("Capture"),"primary")));layout.append(p,side);el.append(layout);
+}
+function topics(el){
+ const p=box("Topic wiki","Tag groups stay up to date when you capture a note or change its tags.");const groups=T.topics(notes);
+ if(!groups.length)p.append(empty("Add tags to your notes to create topic pages."));
+ const stack=mk("div",null,"stack");for(const g of groups){const card=mk("article",null,"item");card.append(mk("h3",g.tag+" · "+g.items.length));const list=mk("div",null,"note-list");list.append(...g.items.map(noteLink));card.append(list);stack.append(card);}p.append(stack);el.append(p);
+}
+function health(el){
+ const p=box("Notebook health","Review unresolved [[links]], missing tags, and notes with no connection to the rest of the wiki.");
+ const issues=T.health(notes), stack=mk("div",null,"stack");
+ if(!issues.length)p.append(empty(notes.length?"No issues found by these checks.":"Add notes to run health checks."));
+ for(const i of issues){const n=notes.find(x=>x.id===i.id),card=mk("article",null,"issue");card.append(mk("h3",i.kind),mk("p",i.detail,"muted"),group(btn(n.title,()=>open(n.id),"citation")));stack.append(card);}p.append(stack);el.append(p);
+}
+render();
+})();</script></body></html>
