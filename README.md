@@ -1,9 +1,18 @@
-# Threadleaf · Personal knowledge desk
+# <picture><source media="(prefers-color-scheme: dark)" srcset="docs/logo-on-dark.svg"><img src="docs/logo-on-light.svg" alt="" width="34" height="34" align="absmiddle"></picture> Threadleaf · Personal knowledge desk
 
 <!-- release -->
 **Trace a decision to a note.** Search a topic in a private notebook and inspect the matching lines. Export the cited passages with their source locations.
 
-![Threadleaf · Trace a decision to a note](docs/workspace.jpg)
+[Read the full case study](docs/case-study.md) · [Evidence search](docs/workspace.jpg) · [Topic pages](docs/topic-pages.jpg) · [Notebook health](docs/notebook-health.jpg)
+
+[![Evidence search](docs/workspace.jpg)](docs/workspace.jpg)
+
+A question about onboarding returns matching passages. Each result names its note and points to the original line.
+
+| Topic pages | Notebook health |
+| --- | --- |
+| [![Topic pages](docs/topic-pages.jpg)](docs/topic-pages.jpg) | [![Notebook health](docs/notebook-health.jpg)](docs/notebook-health.jpg) |
+| The notebook groups related material into browsable topics. A topic can narrow the search before matching passages are ranked. | Unresolved links, missing tags and isolated notes give the writer a practical editing list as the collection grows. |
 
 **Try it locally**  
 Ask about onboarding in the starter notebook. Select a topic and save cited passages. Topic selection narrows the notes before ranking. Open a result to check the original wording.
@@ -13,28 +22,6 @@ An original browser-local project inspired by the workflow of [Arjun Selvam's Se
 ## Why use it?
 
 A small team or individual can retrieve old decisions quickly, track sources, and spot broken references without sending notes to an AI API. The bundled notebook uses fictional project material. Try **What did we decide about onboarding?**, then open a source line from the result.
-
-## Earlier demo
-
-These earlier screenshots come from the running app with fictional seed notes. No real meetings, credentials, or company information are shown.
-
-### Find and verify a decision
-
-Ask “What did we decide about onboarding?” Explore returns passages from the source notebook. Open a citation to jump to its original line.
-
-![Threadleaf evidence search with the fictional onboarding decision and clickable source citations](docs/demo-search.jpg)
-
-### Organize a topic wiki
-
-The topic view groups notes by tags instead of copying or changing source text. Related notes can also be connected with `[[Note title]]` links.
-
-![Threadleaf topic pages generated from the starter notebook](docs/demo-topics.jpg)
-
-### Spot gaps before trusting the wiki
-
-The Health view catches links without an unambiguous target, notes without tags, and notes isolated from the rest of the wiki.
-
-![Threadleaf health view showing an unresolved link and an isolated note](docs/demo-health.jpg)
 
 ## Problems solved
 
@@ -87,3 +74,28 @@ Run engine tests with `node --test engine.test.cjs`. Validate single-file build 
 ## Limits and next steps
 
 Up to 120 notes and 24,000 characters per note. Browser storage is not encrypted by this app and doesn't sync devices. Use JSON exports for backups. Browser quota and private browsing can affect persistence. Import supports text and Markdown only; no PDFs, connector sync, or generated summaries. Future work could add a larger local database, optional on-device semantic search and a verified evaluation set for source ranking.
+
+<details>
+<summary>Archive · Previous interface and walkthrough</summary>
+
+These earlier screenshots come from the running app with fictional seed notes. No real meetings, credentials, or company information are shown.
+
+### Find and verify a decision
+
+Ask “What did we decide about onboarding?” Explore returns passages from the source notebook. Open a citation to jump to its original line.
+
+![Threadleaf evidence search with the fictional onboarding decision and clickable source citations](docs/demo-search.jpg)
+
+### Organize a topic wiki
+
+The topic view groups notes by tags instead of copying or changing source text. Related notes can also be connected with `[[Note title]]` links.
+
+![Threadleaf topic pages generated from the starter notebook](docs/demo-topics.jpg)
+
+### Spot gaps before trusting the wiki
+
+The Health view catches links without an unambiguous target, notes without tags, and notes isolated from the rest of the wiki.
+
+![Threadleaf health view showing an unresolved link and an isolated note](docs/demo-health.jpg)
+
+</details>
