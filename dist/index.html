@@ -7,8 +7,34 @@ header{background:var(--green);color:#fff}.top{max-width:1160px;margin:auto;padd
 main{max-width:1160px;margin:auto;padding:38px 24px 58px}.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:22px;padding-bottom:25px}.eyebrow{margin:0;color:var(--quiet);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;font-weight:750}h1{font:500 clamp(2.3rem,5.7vw,4.5rem)/1.02 Georgia,serif;margin:8px 0 12px;letter-spacing:-.04em}p{line-height:1.55}h2{font-size:1.28rem;margin:0 0 9px}h3{margin:0;font-size:1.06rem}.sub{color:var(--quiet);margin:0;max-width:660px}.stats{display:flex;gap:8px}.metric{min-width:95px;padding:11px 14px;background:white;border:1px solid var(--border);border-radius:12px;font-size:.76rem;color:var(--quiet);white-space:nowrap}.metric b{display:block;font-size:1.43rem;color:var(--ink)}
 nav{display:flex;flex-wrap:wrap;gap:7px;padding:11px 0 17px;border-top:1px solid var(--border)}button{border-radius:9px;padding:9px 14px;color:var(--green);background:white;border:1px solid var(--border);font-weight:680;line-height:1.25}.primary,nav button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}button:hover:not(.primary):not([aria-pressed=true]){background:var(--sage)}.quiet{background:transparent}.tools{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 0}.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(255px,.85fr);gap:17px;align-items:start}.panel{background:white;border:1px solid var(--border);border-radius:14px;padding:21px;min-width:0}.panel + .panel{margin-top:13px}.layout>.panel + .panel{margin-top:0}.label{display:block;font-weight:700;margin:13px 0 6px}input:not([type=file]),textarea{width:100%;border:1px solid #a9beb1;border-radius:9px;background:#f8fbf8;color:var(--ink);padding:11px 12px}textarea{min-height:132px;resize:vertical}.search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:16px 0 0}.hint,.muted{font-size:.9rem;color:var(--quiet);margin:9px 0 0}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0}.chips button,.chip{font-size:.83rem;background:#ebf3eb;padding:5px 9px;border:1px solid var(--border);border-radius:6px;color:var(--green);font-weight:650}.stack{display:grid;gap:11px;margin-top:15px}.result,.issue,.item{background:#f7faf7;border:1px solid var(--border);border-radius:10px;padding:13px;overflow-wrap:anywhere}.result blockquote{border-left:3px solid #7ca894;padding-left:12px;margin:9px 0 12px;line-height:1.5;white-space:pre-wrap}.citation{font-size:.84rem;padding:6px 9px}.note-list{display:grid;gap:7px;margin-top:12px}.note-link{text-align:left;width:100%;overflow-wrap:anywhere}.note-link small{color:var(--quiet);display:block;margin-top:3px}.line-list{margin:12px 0 0;padding-left:33px}.line-list li{white-space:pre-wrap;overflow-wrap:anywhere;padding:3px 5px}.line-list li.active{background:var(--gold)}.notice{color:var(--green);border-radius:9px;background:#e5f0e5;padding:9px 12px;margin:0 0 13px}.notice:empty{display:none}.notice[data-error=true]{background:#fde8df;color:#762a16}.empty{margin-top:16px;border:1px dashed #adc3b4;border-radius:9px;padding:15px;color:var(--quiet)}.warn{background:var(--gold);color:#533e15}.panel h2:focus{outline:none}footer{color:var(--quiet);border-top:1px solid var(--border);padding-top:15px;margin-top:28px;font-size:.86rem}
 @media(max-width:740px){.layout,.hero{grid-template-columns:1fr}.hero{gap:14px}.top{padding:13px 16px}.stats{flex-wrap:wrap}.metric{min-width:82px}.panel{padding:16px}main{padding:26px 14px 40px}.search{grid-template-columns:1fr}.search button{justify-self:start}.pvt{font-size:.75rem}}
+
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{overflow-wrap:anywhere}h1{letter-spacing:-.052em;line-height:1.06}h2,h3,.brand{letter-spacing:-.03em}
+input,select,textarea,button,summary{font-family:inherit;max-width:100%}
+button,summary{transition:background .15s,border-color .15s;cursor:pointer}
+button{min-height:38px}button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid #c98035;outline-offset:3px}
+table{font-size:14px;font-variant-numeric:tabular-nums}th{font-size:11px;text-transform:uppercase;letter-spacing:.055em}
+td,th{padding:11px 10px}tbody tr:hover{background:#8c99981c}
+.deskArt{position:absolute;right:0;width:32%;height:100%;top:0;pointer-events:none}
+.hero,.intro{position:relative;overflow:hidden}.hero p,.intro p{max-width:65%}
+.meter{height:7px;background:#879b9f38;overflow:hidden;border-radius:8px;margin:14px 0}
+.meter>i{display:block;height:100%;background:var(--signal,#0a745b);border-radius:inherit}
+nav button{font-size:14px}
+@media(max-width:760px){.deskArt{display:none}.hero p,.intro p{max-width:none}.hero,.intro{padding:20px}select,input{min-width:0}header label,.form label{min-width:0;max-width:100%}nav{gap:5px}nav button{font-size:13px}table{font-size:13px}td,th{padding:9px 7px}}
+
+:root{--paper:#f6f4ed;--green:#173f32;--border:#deded3}
+.hero{padding:14px 0 27px;overflow:visible}.hero p{max-width:590px}.hero .eyebrow{font:600 11px monospace;letter-spacing:.14em}
+.hero h1{font-family:Georgia,serif;font-size:clamp(36px,4.8vw,62px);letter-spacing:-.055em;margin-block:13px}
+.stats .metric{border:0;border-radius:9px;background:#e4e9dc;padding:17px 19px}.stats .metric b{font:normal 30px Georgia}
+.panel{border-radius:13px;padding:24px}.search{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:8px}
+#topic{border:1px solid #a6bcb0;color:#17402d;border-radius:8px;background:#eef3e9;padding:10px;min-width:0}
+.result{padding:15px 18px;background:#f7f9f4;border-radius:8px}.result blockquote{font:18px/1.55 Georgia;margin:10px 0 14px;padding-left:14px;border-left:3px solid #bb9247}
+@media(max-width:1000px){.search{grid-template-columns:1fr}.stats .metric{padding:10px}.panel{padding:16px}.hero h1{font-size:38px}}
+.top{flex-wrap:wrap}.layout>*{min-width:0}.panel{overflow-wrap:anywhere}.panel input[type=file]{max-width:100%;width:100%}
+@media(max-width:740px){.layout,.hero,.search{grid-template-columns:minmax(0,1fr)}.panel{padding:16px}.top{gap:8px}.pvt{font-size:.7rem}.stats{display:grid;grid-template-columns:repeat(3, minmax(0,1fr))}.metric{min-width:0;padding:10px}}
 </style></head><body><header><div class="top"><div class="brand"><span class="icon" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 23c7-10 13-13 17-16M7 18C4 9 11 4 24 5c-1 13-6 19-15 16"/></svg></span>Threadleaf</div><span class="pvt">Browser-local notebook</span></div></header>
-<main><div class="hero"><div><p class="eyebrow">Personal knowledge desk</p><h1>Find what you wrote.</h1><p class="sub">Collect scattered notes, link them into topics, and trace each search result back to the exact line.</p></div><div id="stats" class="stats" aria-label="Notebook counts"></div></div>
+<main><div class="hero"><div><p class="eyebrow">Personal knowledge desk</p><h1>The research notebook</h1><p class="sub">Collect scattered notes, link them into topics, and trace each search result back to the exact line.</p></div><div id="stats" class="stats" aria-label="Notebook counts"></div></div>
 <nav id="nav" aria-label="Notebook views"></nav><div id="notice" class="notice" role="status" aria-live="polite"></div><div id="view"></div>
 <footer>Threadleaf · Text and Markdown only. No account sync, AI calls, or automatic imports. Export a backup before clearing browser data.</footer></main>
 <script>(function(root){
@@ -56,7 +82,9 @@ function health(notes){
  for(const n of notes){if(!connected.has(n.id)&&!n.tags.some(t=>notes.some(m=>m.id!==n.id&&m.tags.includes(t))))issues.push({id:n.id,kind:"Isolated note",detail:"No shared topic or resolved link to another note."});}
  return issues;
 }
-function search(notes,query){
+function search(notes,query,tag=""){
+ // Apply the facet before term weighting and top-k selection.
+ if(tag) notes=notes.filter(note=>note.tags.includes(tag));
  const qs=[...new Set(words(query))].slice(0,18);
  if(!qs.length||!notes.length)return [];
  const docs=notes.map(n=>({n,meta:new Set(words(n.title+" "+n.tags.join(" "))),all:new Set(words(n.title+" "+n.tags.join(" ")+" "+n.body))}));
@@ -120,15 +148,25 @@ function render(){
  for(const name of ["Explore","Capture","Library","Topics","Health"]){const b=btn(name,()=>go(name));b.setAttribute("aria-pressed",String(tab===name));nav.append(b);}
  const el=$("view");el.replaceChildren();if(tab==="Explore")explore(el);else if(tab==="Capture")capture(el);else if(tab==="Library")library(el);else if(tab==="Topics")topics(el);else health(el);
 }
+let tag="";
 function explore(el){
  const layout=mk("div",null,"layout"),p=box("Search your notes","Ask in your own words. Threadleaf returns matching passages and never invents an answer.");
  const form=mk("form",null,"search"), i=mk("input");i.setAttribute("aria-label","Question about your notes");i.id="query";i.placeholder="What did we decide about onboarding?";i.maxLength=240;i.value=query;
- const submit=mk("button","Find evidence","primary");submit.type="submit";form.append(i,submit);form.addEventListener("submit",e=>{e.preventDefault();query=i.value.trim();ran=true;render();$("query").focus();});p.append(form);
+ const submit=mk("button","Find evidence","primary");submit.type="submit";form.append(i,submit);form.addEventListener("submit",e=>{e.preventDefault();query=i.value.trim();ran=true;render();$("query").focus();});const tags=[...new Set(notes.flatMap(n=>n.tags))].sort();
+ if(!tags.includes(tag))tag="";
+ const facet=mk('select');facet.id='topic';facet.setAttribute('aria-label','Search within topic');
+ facet.add(new Option('All topics',''));tags.forEach(t=>facet.add(new Option('#'+t,t)));
+ facet.value=tag;
+ facet.onchange=()=>{tag=facet.value;query=i.value.trim();ran=!!query;render();$('topic').focus()};
+ form.prepend(facet);p.append(form);
  p.append(group(...["What did we decide about onboarding?","What is the workshop budget?","What verification email risks should we test?"].map(q=>btn(q,()=>{query=q;ran=true;render();$("query").focus();},"quiet"))));
  if(ran){
-  const results=T.search(notes,query);
+  const results=T.search(notes,query,tag);
   if(!results.length)p.append(empty(query?"No matching evidence. Try a specific project name or phrase, or add a relevant source.":"Enter a question to search your notes."));
-  else{const stack=mk("div",null,"stack");stack.append(mk("h3","Matching evidence · "+results.length));for(const r of results){const row=mk("article",null,"result");row.append(mk("h3",r.title),mk("blockquote",r.quote),btn("Open source · line "+r.line,()=>open(r.id,r.line),"citation"));stack.append(row);}p.append(stack);}
+  else{const stack=mk("div",null,"stack");stack.append(mk("h3","Matching evidence · "+results.length));stack.append(btn('Save cited passages',()=>{
+ const text=results.map(r=>r.title+" · line "+r.line+"\n"+r.quote).join("\n\n");
+ copyFile('threadleaf-evidence.txt',query+"\n"+(tag?"Topic: "+tag:"All topics")+"\n\n"+text,"text/plain;charset=utf-8");
+ },"quiet"));for(const r of results){const row=mk("article",null,"result");row.append(mk("h3",r.title),mk("blockquote",r.quote),btn("Open source · line "+r.line,()=>open(r.id,r.line),"citation"));stack.append(row);}p.append(stack);}
  }else p.append(empty("Try one of the sample questions. The starter notebook contains fictional notes."));
  const side=mk("aside"), about=box("Start here","Capture an idea or import Markdown. Add tags to build topic pages, and use [[Note title]] to connect notes.");
  about.append(group(btn("Capture a note",()=>go("Capture"),"primary"),btn("Open topic wiki",()=>go("Topics"))));

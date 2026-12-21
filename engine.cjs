@@ -43,7 +43,9 @@ function health(notes){
  for(const n of notes){if(!connected.has(n.id)&&!n.tags.some(t=>notes.some(m=>m.id!==n.id&&m.tags.includes(t))))issues.push({id:n.id,kind:"Isolated note",detail:"No shared topic or resolved link to another note."});}
  return issues;
 }
-function search(notes,query){
+function search(notes,query,tag=""){
+ // Apply the facet before term weighting and top-k selection.
+ if(tag) notes=notes.filter(note=>note.tags.includes(tag));
  const qs=[...new Set(words(query))].slice(0,18);
  if(!qs.length||!notes.length)return [];
  const docs=notes.map(n=>({n,meta:new Set(words(n.title+" "+n.tags.join(" "))),all:new Set(words(n.title+" "+n.tags.join(" ")+" "+n.body))}));

@@ -11,3 +11,11 @@ test("topic groups and wiki export are generated from tags",()=>{const g=T.topic
 test("backup round trip retains IDs and note text",()=>{const notes=demo();a.deepEqual(T.importBackup(JSON.parse(JSON.stringify({schema:1,notes}))),notes);});
 test("rejects malformed backups and duplicate IDs",()=>{a.throws(()=>T.importBackup({schema:0,notes:[]}));const notes=demo();notes[1].id=notes[0].id;a.throws(()=>T.importBackup({schema:1,notes}));});
 test("enforces capture bounds",()=>{a.throws(()=>T.add([],{title:"Bad",body:" ".repeat(10)}));a.throws(()=>T.add([],{title:"Big",body:"x".repeat(T.CHARS+1)}));});
+
+
+test("topic-scoped citations preserve line provenance",()=>{
+ const notes=demo(),res=T.search(notes,"onboarding","research");
+ a.ok(res.length>0);
+ for(const r of res){const n=notes.find(x=>x.id===r.id);a.ok(n.tags.includes("research"));a.ok(n.body.split("\n")[r.line-1].includes(r.quote))}
+ a.deepEqual(T.search(notes,"onboarding","missing"),[]);
+});

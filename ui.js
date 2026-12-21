@@ -23,15 +23,25 @@ function render(){
  for(const name of ["Explore","Capture","Library","Topics","Health"]){const b=btn(name,()=>go(name));b.setAttribute("aria-pressed",String(tab===name));nav.append(b);}
  const el=$("view");el.replaceChildren();if(tab==="Explore")explore(el);else if(tab==="Capture")capture(el);else if(tab==="Library")library(el);else if(tab==="Topics")topics(el);else health(el);
 }
+let tag="";
 function explore(el){
  const layout=mk("div",null,"layout"),p=box("Search your notes","Ask in your own words. Threadleaf returns matching passages and never invents an answer.");
  const form=mk("form",null,"search"), i=mk("input");i.setAttribute("aria-label","Question about your notes");i.id="query";i.placeholder="What did we decide about onboarding?";i.maxLength=240;i.value=query;
- const submit=mk("button","Find evidence","primary");submit.type="submit";form.append(i,submit);form.addEventListener("submit",e=>{e.preventDefault();query=i.value.trim();ran=true;render();$("query").focus();});p.append(form);
+ const submit=mk("button","Find evidence","primary");submit.type="submit";form.append(i,submit);form.addEventListener("submit",e=>{e.preventDefault();query=i.value.trim();ran=true;render();$("query").focus();});const tags=[...new Set(notes.flatMap(n=>n.tags))].sort();
+ if(!tags.includes(tag))tag="";
+ const facet=mk('select');facet.id='topic';facet.setAttribute('aria-label','Search within topic');
+ facet.add(new Option('All topics',''));tags.forEach(t=>facet.add(new Option('#'+t,t)));
+ facet.value=tag;
+ facet.onchange=()=>{tag=facet.value;query=i.value.trim();ran=!!query;render();$('topic').focus()};
+ form.prepend(facet);p.append(form);
  p.append(group(...["What did we decide about onboarding?","What is the workshop budget?","What verification email risks should we test?"].map(q=>btn(q,()=>{query=q;ran=true;render();$("query").focus();},"quiet"))));
  if(ran){
-  const results=T.search(notes,query);
+  const results=T.search(notes,query,tag);
   if(!results.length)p.append(empty(query?"No matching evidence. Try a specific project name or phrase, or add a relevant source.":"Enter a question to search your notes."));
-  else{const stack=mk("div",null,"stack");stack.append(mk("h3","Matching evidence · "+results.length));for(const r of results){const row=mk("article",null,"result");row.append(mk("h3",r.title),mk("blockquote",r.quote),btn("Open source · line "+r.line,()=>open(r.id,r.line),"citation"));stack.append(row);}p.append(stack);}
+  else{const stack=mk("div",null,"stack");stack.append(mk("h3","Matching evidence · "+results.length));stack.append(btn('Save cited passages',()=>{
+ const text=results.map(r=>r.title+" · line "+r.line+"\n"+r.quote).join("\n\n");
+ copyFile('threadleaf-evidence.txt',query+"\n"+(tag?"Topic: "+tag:"All topics")+"\n\n"+text,"text/plain;charset=utf-8");
+ },"quiet"));for(const r of results){const row=mk("article",null,"result");row.append(mk("h3",r.title),mk("blockquote",r.quote),btn("Open source · line "+r.line,()=>open(r.id,r.line),"citation"));stack.append(row);}p.append(stack);}
  }else p.append(empty("Try one of the sample questions. The starter notebook contains fictional notes."));
  const side=mk("aside"), about=box("Start here","Capture an idea or import Markdown. Add tags to build topic pages, and use [[Note title]] to connect notes.");
  about.append(group(btn("Capture a note",()=>go("Capture"),"primary"),btn("Open topic wiki",()=>go("Topics"))));

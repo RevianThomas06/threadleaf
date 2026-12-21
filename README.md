@@ -1,14 +1,22 @@
 # Threadleaf · Personal knowledge desk
 
+<!-- release -->
+**Trace a decision to a note.** Search a topic in a private notebook and inspect the matching lines. Export the cited passages with their source locations.
+
+![Threadleaf · Trace a decision to a note](docs/workspace.jpg)
+
+**Try it locally**  
+Ask about onboarding in the starter notebook. Select a topic and save cited passages. Topic selection narrows the notes before ranking. Open a result to check the original wording.
+
 An original browser-local project inspired by the workflow of [Arjun Selvam's SecondBrain](https://github.com/arjunitdev/SecondBrain). It does not reuse that project's code or notes. Threadleaf takes a different approach: an offline-capable web UI uses extractive search and exact line references rather than asking a language model to summarize.
 
 ## Why use it?
 
 A small team or individual can retrieve old decisions quickly, track sources, and spot broken references without sending notes to an AI API. The bundled notebook uses fictional project material. Try **What did we decide about onboarding?**, then open a source line from the result.
 
-## Demo
+## Earlier demo
 
-These screenshots come from the running app with fictional seed notes. No real meetings, credentials, or company information are shown.
+These earlier screenshots come from the running app with fictional seed notes. No real meetings, credentials, or company information are shown.
 
 ### Find and verify a decision
 
@@ -50,7 +58,7 @@ The Health view catches links without an unambiguous target, notes without tags,
 
 ## Verification
 
-All **11 engine tests** passed, including duplicate detection, backup validation, line citations, irrelevant-query rejection, and link checks. The offline bundle also passed syntax and parity checks. Browser smoke tests verified search, opening a citation, note capture, topic grouping, health checks, and persistence after reload. This is a functional prototype, not a privacy audit or a measured search-quality benchmark.
+All **12 engine tests** passed, including duplicate detection, backup validation, line citations, irrelevant-query rejection, and link checks. The offline bundle also passed syntax and parity checks. Browser smoke tests verified search, opening a citation, note capture, topic grouping, health checks, and persistence after reload. This is a functional prototype, not a privacy audit or a measured search-quality benchmark.
 
 ## Workflow
 
